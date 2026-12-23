@@ -1,0 +1,22 @@
+{
+  "name": "Knight Lifestyle — Akshay Gupta",
+  "short_name": "Knight Lifestyle",
+  "description": "Trusted Representation, Consultancy & Global Sourcing Partnerships.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#14213D",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/knight-logo-emblem.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

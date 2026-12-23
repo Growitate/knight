@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Knight Lifestyle" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Contact — Knight Lifestyle | Enquire now</title>
+    <meta
+      name="description"
+      content="Connect directly with CEO Akshay Gupta and Knight Lifestyle for Trusted Representation, Consultancy, and Global Sourcing Partnership."
+    />
+    <meta name="theme-color" content="#14213D" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/knight-logo-emblem.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href="https://www.knightlifestyle.net/contact" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Knight Lifestyle" />
+    <meta property="og:title" content="Contact — Knight Lifestyle | Enquire now" />
+    <meta
+      property="og:description"
+      content="Connect directly with CEO Akshay Gupta and Knight Lifestyle for Trusted Representation, Consultancy, and Global Sourcing Partnership."
+    />
+    <meta property="og:url" content="https://www.knightlifestyle.net/contact" />
+    <meta property="og:image" content="/og-card.png" />
+
+    <!-- Twitter / X card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Contact — Knight Lifestyle | Enquire now" />
+    <meta
+      name="twitter:description"
+      content="Connect directly with CEO Akshay Gupta and Knight Lifestyle for Trusted Representation, Consultancy, and Global Sourcing Partnership."
+    />
+    <meta name="twitter:image" content="/og-card.png" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background-color: #f6f3ec;
+        color: #5b6475;
+      }
+      .skip-link:not(:focus) {
+        position: fixed;
+        top: -100%;
+      }
+    </style>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-page="contact">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Sticky Navigation -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand-link" href="/" aria-label="Knight Lifestyle home">
+          <span class="brand-logo-slot" data-logo-slot>
+            <img
+              class="brand-logo-img"
+              src="/assets/knight-logo-emblem.png"
+              alt="Knight Lifestyle logo"
+              width="40"
+              height="40"
+              decoding="async"
+            />
+          </span>
+          <span class="brand-wordmark" data-brand-wordmark>KNIGHT LIFESTYLE</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          data-nav-toggle
+        >
+          <span class="nav-toggle-label" data-nav-toggle-label>Menu</span>
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+          <ul class="nav-list" data-nav-list>
+            <li><a class="nav-link" href="/">Home</a></li>
+            <li><a class="nav-link" href="/services">Services</a></li>
+            <li><a class="nav-link is-active" href="/contact" aria-current="page">Contact</a></li>
+          </ul>
+          <a class="btn btn-gold nav-cta" href="#enquiry-form" data-nav-cta>Enquire now</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Contact Page Header + Form & Direct Dossier -->
+      <section class="contact-page-section" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="contact-page-header hero-anim hero-anim-1">
+            <p class="eyebrow-light">
+              <span class="rule-gold" aria-hidden="true"></span>
+              <span data-contact-eyebrow>Direct enquiry</span>
+            </p>
+            <h1 class="page-hero-title" id="contact-heading" data-contact-heading>Let's talk business.</h1>
+            <p class="hero-subtitle" data-contact-summary>
+              Share the outline of your requirement by WhatsApp directly with your details.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Form Card Column -->
+            <div class="contact-form-card hero-anim hero-anim-2">
+              <form class="enquiry-form" id="enquiry-form" novalidate data-enquiry-form>
+                <div class="form-row form-row--two">
+                  <div class="form-field">
+                    <label for="field-name">
+                      <span data-label-name>Name</span>
+                      <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="field-name"
+                      name="name"
+                      autocomplete="name"
+                      required
+                      placeholder="Your full name"
+                      aria-describedby="error-name"
+                    />
+                    <p class="field-error" id="error-name" role="alert" hidden></p>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="field-company">
+                      <span data-label-company>Company</span>
+                      <span class="optional-tag" data-optional-company>Optional</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="field-company"
+                      name="company"
+                      autocomplete="organization"
+                      placeholder="Company or organisation"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-row form-row--two">
+                  <div class="form-field">
+                    <label for="field-email">
+                      <span data-label-email>Email</span>
+                      <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="field-email"
+                      name="email"
+                      inputmode="email"
+                      autocomplete="email"
+                      required
+                      placeholder="name@company.com"
+                      aria-describedby="error-email"
+                    />
+                    <p class="field-error" id="error-email" role="alert" hidden></p>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="field-phone">
+                      <span data-label-phone>Phone</span>
+                      <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="field-phone"
+                      name="phone"
+                      inputmode="tel"
+                      autocomplete="tel"
+                      required
+                      placeholder="+91 12345 67890"
+                      aria-describedby="error-phone"
+                    />
+                    <p class="field-error" id="error-phone" role="alert" hidden></p>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="field-enquiry-type">
+                    <span data-label-enquiry-type>Enquiry type</span>
+                    <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <div class="select-wrap">
+                    <select
+                      id="field-enquiry-type"
+                      name="enquiryType"
+                      required
+                      aria-describedby="error-enquiry-type"
+                      data-select-enquiry
+                    >
+                      <option value="">Select a service</option>
+                    </select>
+                  </div>
+                  <p class="field-error" id="error-enquiry-type" role="alert" hidden></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="field-message">
+                    <span data-label-message>Message</span>
+                    <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="field-message"
+                    name="message"
+                    rows="5"
+                    required
+                    placeholder="Briefly describe the service or requirement you would like to discuss."
+                    aria-describedby="error-message"
+                  ></textarea>
+                  <p class="field-error" id="error-message" role="alert" hidden></p>
+                </div>
+
+                <div class="form-footer">
+                  <button class="btn btn-gold btn-submit" type="submit" data-submit-btn>
+                    <svg class="icon-whatsapp" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="currentColor"
+                        d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"
+                      />
+                    </svg>
+                    <span data-submit-label>Continue on WhatsApp</span>
+                  </button>
+                  <button class="btn btn-quiet btn-copy-secondary" type="button" data-copy-form-btn>
+                    Copy message
+                  </button>
+                  <p class="form-privacy" data-form-privacy>
+                    Your details are used only to respond to your enquiry.
+                  </p>
+                </div>
+
+                <div class="form-confirmation" id="form-confirmation" role="status" aria-live="polite" hidden>
+                  <p class="confirmation-heading" data-confirmation-heading>Enquiry prepared for WhatsApp.</p>
+                  <p class="confirmation-body" data-confirmation-body>
+                    If WhatsApp did not open automatically in a new tab, use the link below or copy your formatted
+                    message.
+                  </p>
+                  <div class="confirmation-actions">
+                    <a
+                      class="btn btn-gold btn-sm"
+                      href="https://wa.me/919820997949"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-whatsapp-fallback-link
+                      >Open WhatsApp</a
+                    >
+                    <button class="btn btn-quiet btn-sm" type="button" data-copy-enquiry-btn>Copy message</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Direct Channels Dossier Beside Form -->
+            <aside class="contact-dossier hero-anim hero-anim-3" aria-labelledby="channels-heading">
+              <div class="dossier-card">
+                <p class="eyebrow-gold" data-founder-dossier-eyebrow>Knight Lifestyle</p>
+                <h2 class="dossier-heading" id="channels-heading" data-channels-heading>Direct channels</h2>
+                <p class="dossier-founder" data-dossier-role>Akshay Gupta · CEO</p>
+                <p class="dossier-location" data-contact-location>Mumbai, India · Domestic &amp; international engagements</p>
+
+                <dl class="dossier-list" data-contact-list>
+                  <div class="dossier-item">
+                    <dt>Phone</dt>
+                    <dd data-contact-phone><a href="tel:+919820997949">+91 98209 97949</a></dd>
+                  </div>
+                  <div class="dossier-item">
+                    <dt>Email</dt>
+                    <dd data-contact-email><a href="mailto:akshay@knightlifestyle.net">akshay@knightlifestyle.net</a></dd>
+                  </div>
+                  <div class="dossier-item">
+                    <dt>LinkedIn</dt>
+                    <dd data-contact-linkedin>
+                      <a
+                        href="https://www.linkedin.com/in/akshay-gupta-kl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >linkedin.com/in/akshay-gupta-kl</a
+                      >
+                    </dd>
+                  </div>
+                  <div class="dossier-item">
+                    <dt>WhatsApp</dt>
+                    <dd data-contact-whatsapp>
+                      <a
+                        href="https://wa.me/919820997949"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >+91 98209 97949</a
+                      >
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <figure class="contact-visual-card">
+                <img
+                  src="/images/global-network-map.jpg"
+                  alt="Knight Lifestyle global network map connecting Mumbai base hub to partner cities worldwide"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Need an overview first? <a href="/services">View services →</a></figcaption>
+              </figure>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer band-navy">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a class="brand-link brand-link--light" href="/" aria-label="Knight Lifestyle home">
+            <span class="brand-logo-slot" data-logo-slot-footer>
+              <img
+                class="brand-logo-img"
+                src="/assets/knight-logo-emblem-dark.png"
+                alt="Knight Lifestyle logo"
+                width="40"
+                height="40"
+                decoding="async"
+              />
+            </span>
+            <span class="brand-wordmark" data-footer-wordmark>KNIGHT LIFESTYLE</span>
+          </a>
+          <p class="footer-tagline" data-footer-tagline>
+            Trusted Representation, Consultancy &amp; Global Sourcing Partnerships.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <ul class="footer-nav-list" data-footer-nav>
+            <li><a href="/">Home</a></li>
+            <li><a href="/services">Services</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-meta">
+          <p data-footer-copyright>© 2026 Knight Lifestyle. All rights reserved.</p>
+          <p class="footer-credit">Built by <a href="https://growitate.com" target="_blank" rel="noopener noreferrer">Growitate</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Menu Backdrop Scrim -->
+    <div class="nav-scrim" data-nav-scrim hidden aria-hidden="true"></div>
+
+    <!-- Mobile App-Grade Bottom Thumb Bar: Quick Page Tabs + Persistent WhatsApp Action -->
+    <nav class="mobile-whatsapp-dock" aria-label="Mobile quick navigation and WhatsApp">
+      <div class="mobile-dock-tabs" data-mobile-tabs>
+        <a class="mobile-tab" href="/" data-mobile-tab="home">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z" />
+          </svg>
+          <span>Home</span>
+        </a>
+        <a class="mobile-tab" href="/services" data-mobile-tab="services">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="3.5" y="4" width="7" height="7" rx="1" />
+            <rect x="13.5" y="4" width="7" height="7" rx="1" />
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1" />
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1" />
+          </svg>
+          <span>Services</span>
+        </a>
+        <a class="mobile-tab is-active" href="/contact" aria-current="page" data-mobile-tab="contact">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 17V7A1.5 1.5 0 0 1 4 5.5Z" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+          <span>Contact</span>
+        </a>
+      </div>
+
+      <a
+        class="mobile-whatsapp-btn"
+        href="https://wa.me/919820997949"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Message on WhatsApp"
+        data-mobile-whatsapp-btn
+      >
+        <svg class="icon-whatsapp" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"
+          />
+        </svg>
+        <span data-mobile-whatsapp-short>WhatsApp</span>
+      </a>
+    </nav>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
