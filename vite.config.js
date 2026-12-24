@@ -49,6 +49,7 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 1726,
     strictPort: true,
+    hmr: false,
     allowedHosts: ['knight.cyberpunk.co.in'],
   },
   preview: {

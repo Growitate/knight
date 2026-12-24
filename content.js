@@ -295,8 +295,7 @@ export const content = {
       linkedInUrl: LINKEDIN_URL,
       linkedInLabel: 'linkedin.com/in/akshay-gupta-kl',
       whatsappUrl: 'https://wa.me/AkshayGupta1301',
-      whatsappNumber: '919820997949',
-      whatsappDisplay: '+91 98209 97949',
+      whatsappDisplay: 'wa.me',
     },
     form: {
       fields: {
