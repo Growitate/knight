@@ -36,6 +36,7 @@ function cleanMultiPageRoutes() {
 export default defineConfig({
   plugins: [cleanMultiPageRoutes()],
   build: {
+    target: ['es2018', 'chrome70', 'firefox68', 'safari13.1', 'edge79'],
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),

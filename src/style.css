@@ -54,19 +54,33 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 1rem);
   -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-slate);
   background-color: var(--color-ivory);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip;
   /* Reserve space on mobile for fixed bottom thumb dock so zero content is ever covered */
+  padding-bottom: var(--mobile-dock-height);
   padding-bottom: calc(var(--mobile-dock-height) + env(safe-area-inset-bottom, 0px));
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
 }
 
 body.menu-open {
@@ -183,13 +197,18 @@ textarea {
 .container {
   width: 100%;
   max-width: var(--container-max);
-  margin-inline: auto;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
   padding-left: max(1rem, env(safe-area-inset-left, 0px));
   padding-right: max(1rem, env(safe-area-inset-right, 0px));
 }
 
 @media (min-width: 390px) {
   .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
     padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
     padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
   }
@@ -197,6 +216,8 @@ textarea {
 
 @media (min-width: 768px) {
   .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
     padding-left: max(2rem, env(safe-area-inset-left, 0px));
     padding-right: max(2rem, env(safe-area-inset-right, 0px));
   }
@@ -323,10 +344,12 @@ textarea {
    ========================================================================== */
 
 .site-header {
+  position: -webkit-sticky;
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(246, 243, 236, 0.94);
+  background-color: rgba(246, 243, 236, 0.96);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-light);
 }
@@ -375,7 +398,8 @@ textarea {
   align-items: center;
   justify-content: center;
   height: 2rem;
-  padding-inline: 0.5rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
   border: 1px dashed var(--color-gold);
   border-radius: 3px;
   font-size: 0.6875rem;
@@ -459,10 +483,13 @@ textarea {
 /* Mobile Nav Drawer & Scrim */
 .nav-scrim {
   position: fixed;
-  inset: 0;
   top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 97;
   background-color: rgba(20, 33, 61, 0.44);
+  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
 
@@ -472,8 +499,11 @@ textarea {
   top: 100%;
   left: 0;
   right: 0;
+  max-height: calc(100vh - var(--header-height));
   max-height: calc(100dvh - var(--header-height));
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
   background-color: var(--color-ivory);
   border-bottom: 1px solid var(--border-gold-subtle);
   padding: 0.75rem 1.25rem 1.35rem;
@@ -760,7 +790,8 @@ textarea {
   justify-content: space-between;
   gap: 0.75rem;
   min-height: 3.1rem;
-  padding-block: 0.75rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
   font-family: var(--font-heading);
   font-size: 1.15rem;
   color: var(--color-navy);
@@ -853,7 +884,8 @@ textarea {
   border-top: 1px solid var(--border-light);
   border-bottom: 1px solid var(--border-light);
   background-color: rgba(255, 255, 255, 0.52);
-  padding-block: 0.95rem;
+  padding-top: 0.95rem;
+  padding-bottom: 0.95rem;
 }
 
 .sector-strip-inner {
@@ -876,6 +908,7 @@ textarea {
   gap: 0.5rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   padding-bottom: 2px;
 }
@@ -934,7 +967,8 @@ textarea {
 
 .founder-section {
   background-color: var(--color-white);
-  padding-block: clamp(4.75rem, 10vw, 9.25rem);
+  padding-top: clamp(4.75rem, 10vw, 9.25rem);
+  padding-bottom: clamp(4.75rem, 10vw, 9.25rem);
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -956,7 +990,8 @@ textarea {
   padding: 0.7rem;
   border: 1px solid var(--border-light-strong);
   max-width: 24rem;
-  margin-inline: auto;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 @media (min-width: 960px) {
@@ -1103,7 +1138,8 @@ textarea {
 }
 
 .credential-group {
-  padding-block: 1.85rem;
+  padding-top: 1.85rem;
+  padding-bottom: 1.85rem;
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -1165,7 +1201,8 @@ textarea {
    ========================================================================== */
 
 .representation-section {
-  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  padding-top: clamp(4.5rem, 9vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
 }
 
 .knight-stage {
@@ -1177,8 +1214,10 @@ textarea {
 
 .knight-stage-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.25rem 0.75rem;
   padding: 0.75rem 1.15rem;
   border-bottom: 1px solid var(--border-gold-faint);
   font-size: 0.8125rem;
@@ -1201,7 +1240,10 @@ textarea {
 
 .knight-cells {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(5, 1fr);
@@ -1221,7 +1263,10 @@ textarea {
 /* SVG Layers */
 .knight-svg {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -1303,7 +1348,10 @@ textarea {
 /* Endpoint Pins & Node Plaques */
 .knight-node {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   pointer-events: none;
   z-index: 3;
 }
@@ -1391,7 +1439,7 @@ textarea {
   left: 50%;
   top: 42.1429%;
   transform: translate(-50%, -50%);
-  width: min(13.75rem, 60%);
+  width: min(14.5rem, 78%);
 }
 
 .knight-node--sellers .knight-pin {
@@ -1500,7 +1548,8 @@ textarea {
    ========================================================================== */
 
 .consultancy-section {
-  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  padding-top: clamp(4.5rem, 9vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
   background-color: var(--color-ivory);
 }
 
@@ -1630,7 +1679,8 @@ textarea {
    ========================================================================== */
 
 .contact-section {
-  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  padding-top: clamp(4.5rem, 9vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
   background-color: var(--color-white);
   border-top: 1px solid var(--border-light);
 }
@@ -1709,6 +1759,8 @@ textarea {
   background-color: var(--color-ivory);
   color: var(--color-navy);
   font-size: 1rem;
+  -webkit-appearance: none;
+  appearance: none;
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
@@ -1741,10 +1793,16 @@ textarea {
 }
 
 .select-wrap select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   line-height: 1.4;
   padding-right: 2.5rem;
   cursor: pointer;
+}
+
+.select-wrap select::-ms-expand {
+  display: none;
 }
 
 .select-wrap::after {
@@ -1871,7 +1929,8 @@ textarea {
 
 /* Closing CTA Band (Home & Services) */
 .cta-band-section {
-  padding-block: clamp(4rem, 7.5vw, 6.25rem);
+  padding-top: clamp(4rem, 7.5vw, 6.25rem);
+  padding-bottom: clamp(4rem, 7.5vw, 6.25rem);
   background-color: var(--color-ivory);
 }
 
@@ -1934,13 +1993,16 @@ textarea {
 
 /* Touch-Scrollable Quick Jump Bar on Services Page */
 .services-jump-bar {
+  position: -webkit-sticky;
   position: sticky;
   top: var(--header-height);
   z-index: 90;
   border-bottom: 1px solid var(--border-light);
-  background-color: rgba(246, 243, 236, 0.94);
+  background-color: rgba(246, 243, 236, 0.96);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  padding-block: 0.75rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
 }
 
 .services-jump-list {
@@ -1949,6 +2011,7 @@ textarea {
   gap: 0.5rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 
@@ -2034,7 +2097,8 @@ textarea {
 
 /* Our Services — 3 Equal-Height Cards Grid */
 .services-catalog-section {
-  padding-block: clamp(4.5rem, 9vw, 7.25rem);
+  padding-top: clamp(4.5rem, 9vw, 7.25rem);
+  padding-bottom: clamp(4.5rem, 9vw, 7.25rem);
   background-color: var(--color-white);
 }
 
@@ -2152,7 +2216,8 @@ textarea {
 
 /* Engagement Process — 5-Step Cadence */
 .process-section {
-  padding-block: clamp(4.25rem, 8vw, 6.5rem);
+  padding-top: clamp(4.25rem, 8vw, 6.5rem);
+  padding-bottom: clamp(4.25rem, 8vw, 6.5rem);
   background-color: var(--color-ivory);
 }
 
@@ -2224,7 +2289,8 @@ textarea {
 
 /* Dedicated Contact Page */
 .contact-page-section {
-  padding-block: clamp(2.75rem, 6vw, 5.5rem) clamp(4.5rem, 9vw, 7.25rem);
+  padding-top: clamp(2.75rem, 6vw, 5.5rem);
+  padding-bottom: clamp(4.5rem, 9vw, 7.25rem);
   background-color: var(--color-ivory);
 }
 
@@ -2312,7 +2378,8 @@ textarea {
    ========================================================================== */
 
 .site-footer {
-  padding-block: 3rem 2.75rem;
+  padding-top: 3rem;
+  padding-bottom: 2.75rem;
   border-top: 1px solid var(--border-gold-subtle);
 }
 
@@ -2406,10 +2473,12 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 0.45rem;
+  padding: 0.45rem 0.65rem;
   padding: 0.45rem max(0.65rem, env(safe-area-inset-right, 0px))
     calc(0.45rem + env(safe-area-inset-bottom, 0px))
     max(0.65rem, env(safe-area-inset-left, 0px));
   background-color: rgba(20, 33, 61, 0.97);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--border-gold-subtle);
   box-shadow: 0 -10px 28px rgba(10, 17, 33, 0.28);
@@ -2498,6 +2567,39 @@ textarea {
 @media (min-width: 768px) {
   .mobile-whatsapp-dock {
     display: none;
+  }
+}
+
+/* Short landscape phones: keep viewport spacious while scrolling */
+@media (max-height: 500px) and (max-width: 959px) {
+  .services-jump-bar {
+    position: static;
+  }
+
+  .mobile-tab {
+    min-height: 2.5rem;
+  }
+
+  .mobile-whatsapp-btn {
+    min-height: 2.4rem;
+    padding: 0.4rem 0.75rem;
+  }
+}
+
+/* Ultra-narrow fold cover screens (<= 310px) */
+@media (max-width: 310px) {
+  .brand-logo-img {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .nav-toggle {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  .knight-plaque {
+    padding: 0.55rem 0.7rem;
   }
 }
 

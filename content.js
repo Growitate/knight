@@ -170,7 +170,7 @@ export const content = {
       summary:
         'We deliver Trusted Representation, Consultancy, and Global Sourcing Partnership directly at principal level—with discretion, clarity, and accountable follow-through.',
       image: {
-        src: '/images/global-network-map-services.jpg',
+        src: '/images/global-network-map.jpg',
         alt: 'Knight Lifestyle global network map connecting Mumbai base hub to partner cities worldwide',
       },
       cta: {
@@ -294,6 +294,7 @@ export const content = {
       email: 'akshay@knightlifestyle.net',
       linkedInUrl: LINKEDIN_URL,
       linkedInLabel: 'linkedin.com/in/akshay-gupta-kl',
+      whatsappUrl: 'https://wa.me/AkshayGupta1301',
       whatsappNumber: '919820997949',
       whatsappDisplay: '+91 98209 97949',
     },

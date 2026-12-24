@@ -20,9 +20,23 @@ function extractPhoneDigits(raw) {
   return raw.replace(/[^\d]/g, '');
 }
 
-function buildWhatsAppUrl(rawNumber, messageText) {
-  const digits = extractPhoneDigits(rawNumber);
-  const encoded = encodeURIComponent(messageText);
+function getWhatsAppBaseUrl(details) {
+  if (!details) return '';
+  if (!isPlaceholder(details.whatsappUrl) && /^https?:\/\//i.test(details.whatsappUrl.trim())) {
+    return details.whatsappUrl.trim().replace(/\/+$/, '');
+  }
+  const digits = extractPhoneDigits(details.whatsappNumber);
+  return digits ? `https://wa.me/${digits}` : 'https://wa.me/';
+}
+
+function buildWhatsAppUrl(target, messageText) {
+  const encoded = encodeURIComponent(messageText || '');
+  if (!isPlaceholder(target) && /^https?:\/\//i.test(target.trim())) {
+    const base = target.trim().replace(/\/+$/, '');
+    if (!encoded) return base;
+    return `${base}${base.includes('?') ? '&' : '?'}text=${encoded}`;
+  }
+  const digits = extractPhoneDigits(target);
   return digits
     ? `https://wa.me/${digits}?text=${encoded}`
     : `https://wa.me/?text=${encoded}`;
@@ -220,7 +234,7 @@ function hydrateSharedChrome(currentPage) {
 
   // Mobile persistent WhatsApp button & bottom tab active state
   const quickPrefillUrl = buildWhatsAppUrl(
-    content.contact.details.whatsappNumber,
+    content.contact.details.whatsappUrl || content.contact.details.whatsappNumber,
     content.contact.mobileStickyBar.prefillText
   );
   const mobileWaBtn = document.querySelector('[data-mobile-whatsapp-btn]');
@@ -577,10 +591,10 @@ function hydrateContactPage() {
   }
 
   const whatsappEl = document.querySelector('[data-contact-whatsapp]');
-  const whatsappDirectUrl = `https://wa.me/${extractPhoneDigits(details.whatsappNumber)}`;
+  const whatsappDirectUrl = getWhatsAppBaseUrl(details);
   if (whatsappEl) {
     whatsappEl.textContent = '';
-    if (!isPlaceholder(details.whatsappNumber)) {
+    if (!isPlaceholder(details.whatsappUrl) || !isPlaceholder(details.whatsappNumber)) {
       const a = document.createElement('a');
       a.href = whatsappDirectUrl;
       a.target = '_blank';
@@ -658,11 +672,16 @@ function initMobileNav() {
   });
 
   const desktopMq = window.matchMedia('(min-width: 920px)');
-  desktopMq.addEventListener('change', (e) => {
+  const onDesktopChange = (e) => {
     if (e.matches) {
       setMenuOpen(false);
     }
-  });
+  };
+  if (typeof desktopMq.addEventListener === 'function') {
+    desktopMq.addEventListener('change', onDesktopChange);
+  } else if (typeof desktopMq.addListener === 'function') {
+    desktopMq.addListener(onDesktopChange);
+  }
 }
 
 /**
@@ -860,6 +879,7 @@ function initEnquiryForm() {
     temp.style.left = '-9999px';
     document.body.appendChild(temp);
     temp.select();
+    temp.setSelectionRange(0, temp.value.length);
     let ok = false;
     try {
       ok = document.execCommand('copy');
@@ -900,7 +920,7 @@ function initEnquiryForm() {
 
     latestFormattedMessage = buildFormattedMessage();
     const waUrl = buildWhatsAppUrl(
-      content.contact.details.whatsappNumber,
+      content.contact.details.whatsappUrl || content.contact.details.whatsappNumber,
       latestFormattedMessage
     );
 
@@ -953,7 +973,11 @@ function initServicesJumpNav() {
         lastServiceId = targetId;
       }
       setActiveChip(targetId);
-      link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      try {
+        link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      } catch {
+        link.scrollIntoView(false);
+      }
     });
   });
 
